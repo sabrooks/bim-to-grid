@@ -1,0 +1,65 @@
+{
+  "models": {
+    "source": {
+      "schema": "IFC4",
+      "counts": {
+        "IfcSpace": 4,
+        "IfcDistributionSystem": 8,
+        "IfcDistributionPort": 125,
+        "IfcRelConnectsPorts": 64,
+        "IfcCableCarrierSegment": 1,
+        "IfcTransformer": 0,
+        "IfcElectricDistributionBoard": 0,
+        "IfcElectricAppliance": 0
+      },
+      "connections": {
+        "HVAC Supply": 32,
+        "Fire Protection": 32
+      }
+    },
+    "A": {
+      "schema": "IFC4",
+      "counts": {
+        "IfcSpace": 4,
+        "IfcDistributionSystem": 8,
+        "IfcDistributionPort": 141,
+        "IfcRelConnectsPorts": 72,
+        "IfcCableCarrierSegment": 1,
+        "IfcTransformer": 4,
+        "IfcElectricDistributionBoard": 1,
+        "IfcElectricAppliance": 4
+      },
+      "connections": {
+        "HVAC Supply": 32,
+        "Fire Protection": 32,
+        "Power": 8
+      }
+    },
+    "B": {
+      "schema": "IFC4",
+      "counts": {
+        "IfcSpace": 4,
+        "IfcDistributionSystem": 8,
+        "IfcDistributionPort": 141,
+        "IfcRelConnectsPorts": 72,
+        "IfcCableCarrierSegment": 1,
+        "IfcTransformer": 4,
+        "IfcElectricDistributionBoard": 1,
+        "IfcElectricAppliance": 4
+      },
+      "connections": {
+        "HVAC Supply": 32,
+        "Fire Protection": 32,
+        "Power": 8
+      }
+    }
+  },
+  "A_to_B": {
+    "compared": 1504,
+    "added": 0,
+    "removed": 0,
+    "edited": [
+      "0SgcZ3DWHHexoeYS0x9bUA"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+[project]
+name = "bim-to-grid"
+version = "0.1.0"
+description = "Electrical model generation and design review from IFC building models"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "dss-python>=0.15.7",
+    "ifcopenshell>=0.8.3,<0.10",
+    "matplotlib>=3.10",
+    "polars>=1.30",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.12",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

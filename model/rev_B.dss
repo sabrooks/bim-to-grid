@@ -1,0 +1,35 @@
+! Generated from rev_B.ifc by src/powerflow.py. Do not edit.
+Clear
+Set DefaultBaseFrequency=60
+
+! MV: IFC GlobalId 0H5JjCd4XG4QomSwIJPHBR
+New Circuit.bim  bus1=MV  basekv=13.8  pu=1.0  phases=3
+~ MVAsc3=350.0  MVAsc1=350.0  x1r1=10.0  x0r0=10.0
+
+! T1: IFC GlobalId 0SgcZ3DWHHexoeYS0x9bUA
+New Transformer.T1  phases=3  windings=2  buses=[MV T1_lv]  conns=[delta wye]
+~ kVs=[13.8 0.48]  kVAs=[4000.0 4000.0]  XHL=5.7  %LoadLoss=0.6  %NoLoadLoss=0  %imag=0
+! IT1: IFC GlobalId 1qSy9T1V5MovjkDJ9gifKh, serves Room 01
+New Load.IT1  phases=3  bus1=T1_lv  conn=wye  kV=0.48  model=1  kW=3000.0  PF=0.98  Vminpu=0.85  Vmaxpu=1.10
+
+! T2: IFC GlobalId 2JeVAXDbbT7QBeuvmuZnJh
+New Transformer.T2  phases=3  windings=2  buses=[MV T2_lv]  conns=[delta wye]
+~ kVs=[13.8 0.48]  kVAs=[4000.0 4000.0]  XHL=5.7  %LoadLoss=0.6  %NoLoadLoss=0  %imag=0
+! IT2: IFC GlobalId 287MH2xoDTCf2Brn6blTK_, serves Room 02
+New Load.IT2  phases=3  bus1=T2_lv  conn=wye  kV=0.48  model=1  kW=3000.0  PF=0.98  Vminpu=0.85  Vmaxpu=1.10
+
+! T3: IFC GlobalId 3NMc5$x4HQfvzPzK3soPah
+New Transformer.T3  phases=3  windings=2  buses=[MV T3_lv]  conns=[delta wye]
+~ kVs=[13.8 0.48]  kVAs=[4000.0 4000.0]  XHL=5.7  %LoadLoss=0.6  %NoLoadLoss=0  %imag=0
+! IT3: IFC GlobalId 1IoMb7NkfKeeGTkOY6zTCv, serves Room 03
+New Load.IT3  phases=3  bus1=T3_lv  conn=wye  kV=0.48  model=1  kW=3000.0  PF=0.98  Vminpu=0.85  Vmaxpu=1.10
+
+! T4: IFC GlobalId 2yN50yVv9PmwUJC3ERF96B
+New Transformer.T4  phases=3  windings=2  buses=[MV T4_lv]  conns=[delta wye]
+~ kVs=[13.8 0.48]  kVAs=[4000.0 4000.0]  XHL=5.7  %LoadLoss=0.6  %NoLoadLoss=0  %imag=0
+! IT4: IFC GlobalId 2ipnDRDePNMuShx00J6peV, serves Room 04
+New Load.IT4  phases=3  bus1=T4_lv  conn=wye  kV=0.48  model=1  kW=3000.0  PF=0.98  Vminpu=0.85  Vmaxpu=1.10
+
+Set VoltageBases=[13.8 0.48]
+CalcVoltageBases
+Set Mode=Snapshot  ControlMode=Off  MaxIterations=50  Tolerance=1e-9

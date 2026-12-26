@@ -1,0 +1,11 @@
+model,severity,check,item,message
+source,review,properties,CableCarrier,IfcCableCarrierSegment in the Power system has no Study_Electrical data
+source,blocking,network,northbridge_data_hall.ifc,"No electrical network: the Power system holds no board, transformer or load with study data"
+A,review,properties,CableCarrier,IfcCableCarrierSegment in the Power system has no Study_Electrical data
+A,review,programme,Spaces,"Spaces total 63,033 sf against 39,000 sf of data hall in the programme; they match the gross building, so each is a quarter of the floor, not a hall"
+A,review,geometry,Power system,"9 of 9 items have no position, so cable lengths cannot be derived"
+A,review,ratings,480 V buses,"No switchboard or short-circuit rating in the model, so available fault current cannot be judged"
+B,review,properties,CableCarrier,IfcCableCarrierSegment in the Power system has no Study_Electrical data
+B,review,programme,Spaces,"Spaces total 63,033 sf against 39,000 sf of data hall in the programme; they match the gross building, so each is a quarter of the floor, not a hall"
+B,review,geometry,Power system,"9 of 9 items have no position, so cable lengths cannot be derived"
+B,review,ratings,480 V buses,"No switchboard or short-circuit rating in the model, so available fault current cannot be judged"

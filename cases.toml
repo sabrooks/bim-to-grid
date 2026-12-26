@@ -1,0 +1,45 @@
+# Study configuration. Equipment ratings are NOT here: they are read from the IFC files.
+
+[models]
+source = "model/northbridge_data_hall.ifc"   # as published, never modified
+A = "model/rev_A.ifc"
+B = "model/rev_B.ifc"
+
+[limits]
+loading_pct = 100.0             # transformer output kVA, % of nameplate
+vmin_pu = 0.95                  # 480 V buses
+vmax_pu = 1.05
+
+[programme]                     # published project description, checked against the IFC
+halls = 4
+hall_mw = 3.0
+gross_sf = 63000
+data_hall_sf = 39000
+area_tol_pct = 5.0
+
+[reference]
+board_ka = 65.0                 # 480 V switchboard rating specified in dc-protection, for context
+
+[assumed]                       # needed by OpenDSS, absent from the IFC property set
+frequency_hz = 60
+tx_connection = "delta wye"     # 13.8 kV delta, 480 V grounded wye
+
+# Synthetic electrical design that src/make_revisions.py writes into the revision files.
+[fixture.board]
+LineKV = 13.8
+FaultMVA = 350.0                # three-phase, as in dc-protection
+SourceXR = 10.0
+
+[fixture.transformer]
+RatedKVA = 4000.0
+SecondaryKV = 0.48
+Rpct = 0.6                      # total winding resistance
+Xpct = 5.7
+
+[fixture.load]
+KW = 3000.0
+PF = 0.98                       # lagging
+
+[fixture.t1_kva]                # the only difference between the revisions
+A = 3000.0
+B = 4000.0
