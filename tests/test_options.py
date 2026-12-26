@@ -39,8 +39,9 @@ def test_revision_c_changes_only_impedance_on_all_four(nets):
 
 
 def test_design_screens(designs):
-    state = {n: (d["overloaded"], d["over_board"]) for n, d in designs.items()}
-    assert state == {"A": (1, 3), "B": (0, 4), "B+": (0, 0), "C": (0, 0)}
+    state = {n: (d["loading_fails"], d["fault_duty_fails"], d["outcome"]) for n, d in designs.items()}
+    assert state == {"A": (1, 3, "FAIL"), "B": (0, 4, "FAIL"), "B+": (0, 0, "PASS"),
+                     "C": (0, 0, "PASS")}
     assert designs["B"]["max_fault_ka"] == pytest.approx(70.0, abs=0.05)
     assert designs["C"]["max_fault_ka"] == pytest.approx(59.1, abs=0.05)
 

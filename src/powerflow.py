@@ -6,6 +6,7 @@ from pathlib import Path
 from dss import DSS
 
 from ifc_network import CONFIG, Network
+from screens import overall, transformer_screens
 
 
 def write_dss(net: Network, path: Path):
@@ -64,7 +65,6 @@ def load_flow(net: Network, path: Path) -> list[dict]:
     """One row per transformer. Loading is output kVA over nameplate."""
     c = _load(path)
     c.Solution.Solve()
-    lim = CONFIG["limits"]
     rows = []
     for tx in net.of("transformer"):
         loads = net.fed_by(tx.guid)
@@ -76,26 +76,23 @@ def load_flow(net: Network, path: Path) -> list[dict]:
         v = c.ActiveBus.puVmagAngle[0::2]
         pct = 100 * hypot(p, q) / rated
         demand = sum(x.props["KW"] for x in loads)
-        fails = []
-        if pct > lim["loading_pct"] + 1e-3:
-            fails.append("overload")
-        if not (lim["vmin_pu"] <= min(v) and max(v) <= lim["vmax_pu"]):
-            fails.append("voltage")
-        if not c.Solution.Converged or abs(served - demand) > 1:
-            fails.append("load not served")
+        current_pct = 100 * amps / (rated / (sqrt(3) * kv))
+        solved = bool(c.Solution.Converged) and abs(served - demand) <= 1
+        screens = transformer_screens(pct, current_pct, min(v), max(v), solved)
         rows.append({
             "transformer": tx.name, "guid": tx.guid,
             "space": ", ".join(net.spaces[x.space] for x in loads),
             "rated_kva": rated, "demand_kw": demand, "served_kw": served,
             "output_kva": hypot(p, q), "loading_pct": pct,
-            "current_pct": 100 * amps / (rated / (sqrt(3) * kv)),
+            "current_pct": current_pct, "amps": amps,
             "v_min_pu": min(v), "loss_kw": loss_kw, "loss_kvar": loss_kvar,
-            "converged": bool(c.Solution.Converged), "result": "; ".join(fails) or "pass"})
+            "solved": solved, **screens, "result": overall(screens.values())})
     return rows
 
 
-def fault_ka(net: Network, path: Path) -> dict[str, float]:
-    """Bolted three-phase fault at each 480 V bus, rms symmetrical, loads disconnected."""
+def fault_ka(net: Network, path: Path) -> dict[str, float | None]:
+    """Bolted three-phase fault at each 480 V bus, rms symmetrical, loads disconnected. None if
+    the solution did not converge."""
     out = {}
     for tx in net.of("transformer"):
         c = _load(path)
@@ -103,7 +100,5 @@ def fault_ka(net: Network, path: Path) -> dict[str, float]:
             DSS.Text.Command = f"Edit Load.{load.name} enabled=no"
         DSS.Text.Command = f"New Fault.f  bus1={tx.name}_lv  phases=3  r=1e-7"
         c.Solution.Solve()
-        if not c.Solution.Converged:
-            raise RuntimeError(f"fault at {tx.name} did not converge")
-        out[tx.name] = _element("Fault.f", 1)[2] / 1e3
+        out[tx.name] = _element("Fault.f", 1)[2] / 1e3 if c.Solution.Converged else None
     return out

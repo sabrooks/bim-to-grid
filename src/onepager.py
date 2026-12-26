@@ -6,7 +6,9 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from conclusions import binding, thermal
 from ifc_network import REPO, Network
+from screens import FAIL, PASS
 
 CHROME = ("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "google-chrome",
           "chromium")
@@ -48,24 +50,55 @@ def design_rows(designs) -> str:
     def cell(bad, text):
         return f'<td class="n{" bad" if bad else ""}">{text}</td>'
     return "\n".join(
-        f'<tr{" class=ok" if not (d["overloaded"] or d["over_board"]) else ""}>'
+        f'<tr{" class=ok" if d["outcome"] == PASS else ""}>'
         f'<td><b>{d["design"]}</b> {d["label"]}</td>'
-        + cell(d["overloaded"], f"{d['max_loading_pct']:.1f} %")
-        + cell(d["over_board"], f"{d['max_fault_ka']:.1f} kA")
+        + cell(FAIL in (d["loading"], d["current"]), binding(d["max_loading_pct"], d["max_current_pct"], d))
+        + cell(d["fault_duty"] == FAIL, f"{d['max_fault_ka']:.1f} kA")
         + f'<td class="n">{d["board_ka"]:g} kA</td></tr>' for d in designs)
 
 
-def render(fill, values, net, rev, designs, sources):
-    v = values | {"svg:oneline": oneline_svg(net, rev, designs[0]["board_ka"]),
-                  "rows:options": design_rows(designs),
-                  "n_original": sources["original"], "n_enriched": sources["enrichment"],
-                  "n_assumed": sources["assumption"]}
+def kpis(changes, rev, board_ka) -> str:
+    """Before and after for the first transformer edited between A and B."""
+    first = [c for c in changes if c["step"] == "A-B"]
+    name = next(c["item"] for c in first if c["kind"] == "transformer")
+    a, b = rev["A"][name], rev["B"][name]
+    over = b["fault_ka"] - board_ka
+
+    def box(bad, value, text):
+        return f'<div{" class=bad" if bad else ""}><b>{value}</b>{text}</div>'
+    n = len(first)
+    return "\n".join([
+        box(thermal(b) == FAIL, f"{a['loading_pct']:.1f} → {b['loading_pct']:.1f} %",
+            f"{name} loading. Thermal screens: {thermal(a)} to {thermal(b)}"),
+        box(over > 0, f"{a['fault_ka']:.1f} → {b['fault_ka']:.1f} kA",
+            f"{name} 480 V fault current: {abs(over):.1f} kA {'over' if over > 0 else 'under'} an "
+            f"illustrative {board_ka:g} kA board"),
+        box(False, f"{n} {'property' if n == 1 else 'edits'}",
+            f"changed in the model from revision A to B, at {name}"
+            + (" and elsewhere" if len({c['item'] for c in first}) > 1 else ""))])
+
+
+def render(fill, values, net, rev, designs, changes, sources, photograph=True):
+    """Needs every revision solved and a transformer edit to show. Otherwise the old picture is
+    deleted, because it would describe different results."""
+    out = REPO / "figures" / "one-page-summary.png"
+    ready = all(rev.values()) and all(d["reason"] is None for d in designs) and any(
+        c["step"] == "A-B" and c["kind"] == "transformer" and c["change"] == "property"
+        for c in changes)
+    if not ready:
+        out.unlink(missing_ok=True)
+        print(f"{out.name} not drawn: a revision is INDETERMINATE or no transformer was edited")
+        return None
+    board_ka = designs[0]["board_ka"]
+    v = values | {"svg:oneline": oneline_svg(net, rev, board_ka),
+                  "rows:options": design_rows(designs), "html:kpi": kpis(changes, rev, board_ka),
+                  "n_enriched": sources["enrichment"], "n_assumed": sources["assumption"]}
     html = fill((REPO / "onepager.template.html").read_text(), v)
     chrome = next((c for c in CHROME if shutil.which(c)), None)
-    out = REPO / "figures" / "one-page-summary.png"
-    if chrome is None:
-        print(f"Chrome not found, so {out.name} was not rebuilt")
-        return
+    if chrome is None or not photograph:
+        out.unlink(missing_ok=True)
+        print(f"{out.name} not drawn" + ("" if chrome else ": Chrome not found"))
+        return html
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         page, shot = Path(d) / "page.html", Path(d) / "shot.png"
         page.write_text(html)
@@ -76,3 +109,4 @@ def render(fill, values, net, rev, designs, sources):
                        check=True, capture_output=True, timeout=60, env=os.environ)
         shutil.copy(shot, out)
     print(out.relative_to(REPO))
+    return html

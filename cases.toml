@@ -12,6 +12,8 @@ Clinic = "model/independent/Clinic_Electrical.ifc"
 
 [limits]
 loading_pct = 100.0             # transformer output kVA, % of nameplate
+current_pct = 100.0             # transformer secondary current, % of rated. A study criterion:
+                                # raise it if the applicable loading guide allows more
 vmin_pu = 0.95                  # 480 V buses
 vmax_pu = 1.05
 

@@ -1,16 +1,11 @@
-# When a transformer upgrade creates a fault-duty problem
+# {{title}}
 
 **Automated design review from BIM · 12 MW data center · three IFC revisions · synthetic electrical design**
 
-**Replacing {{chg_item}} fixes its overload and raises its fault current past the assumed switchboard rating.**
-The change from {{chg_old}} to {{chg_new}} kVA cuts loading from {{t1_a}} % to {{t1_b}} %. Available fault current at its
-480 V bus rises by {{ka_rise}} %, from {{ka_a}} to {{ka_b}} kA, exceeding the illustrative {{board}} kA switchboard rating by
-{{ka_over}} kA. One edited property in the building model has more than one engineering consequence.
+**{{headline}}.** {{movement}}
 
-- **The same concern already existed at T2, T3 and T4.** They are at {{ka_b}} kA in every revision before C, so all
-  four transformers must be addressed.
-- **Two designs clear every screen:** transformers at 7 % impedance (C), or switchboards rated 100 kA (B+).
-- **Actual switchboard ratings are unverified.** The IFC contains none. The {{board}} kA screen is an
+{{bullets:summary}}
+- **Actual switchboard ratings are INDETERMINATE.** The IFC contains none. The {{board}} kA screen is an
   assumption taken from the [protection study](https://github.com/sabrooks/dc-protection).
 
 *The building is a public sample. Its electrical equipment is a synthetic design added for this study.
@@ -18,24 +13,18 @@ Tables and results are generated from [`results/`](results) by `src/build_report
 
 ## 1. Design comparison
 
+Every check has one of three outcomes: **PASS** meets the criterion, **FAIL** violates it, and
+**INDETERMINATE** means the model does not hold enough valid information to say.
+
 {{table:designs}}
 
 {{table:tradeoffs}}
 
-**Neither passing design is recommended without equipment data.** They trade off differently:
+{{recommendation}}
 
-- **C, higher impedance,** keeps {{board}} kA boards with {{c_head}} kA to spare. That margin has to cover motor
-  contribution, which is not modeled. It holds with impedance {{tol}} % under nameplate ({{c_low}} kA). A stronger utility
-  would undo it: at {{c_src}} MVA with nominal impedance, or {{c_src_low}} MVA with impedance {{tol}} % low.
-- **B+, 100 kA boards,** passes at any utility strength ({{b_inf}} kA from an infinite source), but the higher fault
-  current remains for every downstream device to handle.
-- **C costs little in normal operation.** Voltage falls from {{v_b}} to {{v_c}} pu and losses stay near
-  {{loss_c}} kW, because resistance was held at 0.6 %. Reactive losses rise by {{kvar_rise}} kvar.
-- **C also lowers minimum fault current,** from {{min_b}} to {{min_c}} times transformer rated current. This is for a
-  line-to-line fault with a {{min_src}} MVA utility. The model has no relay or trip settings, so protection
-  sensitivity is unverified.
+{{bullets:designs}}
 
-![Figure 3](figures/fig3_source_strength.png)
+{{figure:3}}
 
 ## 2. What changed between revisions
 
@@ -48,15 +37,13 @@ also compared by name and properties: {{whole_file}} Geometry was not compared.
 
 ## 3. The system and results
 
-![Figure 1](figures/fig1_oneline.png)
+{{figure:1}}
 
-![Figure 2](figures/fig2_revisions.png)
+{{figure:2}}
 
 {{table:loading}}
 
-- **Current is tighter than kVA.** The 480 V bus sits below nominal voltage, so {{chg_item}} carries {{amps_a}} A in
-  revision A. That is {{amp_a}} % of rated current, against {{t1_a}} % of rated kVA.
-- **Voltage is not a constraint.** The lowest 480 V bus is {{vmin}} pu, against a 0.95 pu limit.
+{{bullets:results}}
 
 ## 4. Where every parameter came from
 
@@ -66,7 +53,7 @@ carries a recorded source.
 {{table:provenance}}
 
 All {{n_prov}} equipment values are listed in [`results/provenance.csv`](results/provenance.csv). The build fails if one has no
-source. **No electrical parameter comes from the original BIM.**
+source. {{original_line}}
 
 ## 5. Is the model complete enough?
 
@@ -74,11 +61,7 @@ Blocking findings stop the solve. Review findings need a person to look at them.
 
 {{table:findings}}
 
-Two findings show why a building model cannot be converted blindly:
-
-- **None of the {{src_conn}} port connections is electrical.** {{src_owners}}.
-- **The four modeled spaces are not the data halls.** Together they cover the whole building footprint. The
-  published program gives the halls 39,000 sf.
+{{bullets:bim}}
 
 | IFC contents | Published | Revisions |
 |---|---:|---:|
@@ -91,14 +74,7 @@ unmodified.
 
 {{table:revit}}
 
-- **The port-based reader finds nothing in either file.** These exports contain no electrical ports at all. A separate
-  reader rebuilds circuiting from Revit's `Panel` and `Supply From` text.
-- **The rebuilt panels match Revit.** Revit exports the connected load it calculated for each panel. Summing loads up
-  the rebuilt hierarchy gives the same figure for all {{rv_panels}} panels, within {{rv_diff}} VA.
-- **Exported power is {{rv_factor}} times too large.** Revit wrote its internal units, where ft² replaces m². Its
-  ampere values are correct, which is how the reader detects and removes the error.
-- **Neither model can be solved, and the software says so.** They contain no utility source, transformer
-  ratings or impedances.
+{{bullets:revit}}
 
 This validates reading of equipment, panel hierarchy and connected load. It does not validate a power flow
 from an independent model. Both files come from one Revit version, and Revit's own totals are the
@@ -123,15 +99,17 @@ ground-fault studies from it.
 
 | Item | Value |
 |---|---|
-| Utility | 13.8 kV, 350 MVA, X/R = 10, 1.0 pu |
-| Transformers | Delta to grounded wye, R = 0.6 %, X = 5.7 % (6.97 % in C), no-load losses neglected |
-| Loads | 3 MW per hall, 0.98 lagging, balanced, constant power |
-| Pass criteria | Output ≤ 100 % of nameplate; 480 V buses at 0.95–1.05 pu |
+| Utility | {{utility}}, 1.0 pu |
+| Transformers | {{connection}}, no-load losses neglected. {{impedances}} |
+| Loads | {{loads}}, lagging, balanced, constant power |
+| Loading | Output ≤ {{lim_loading}} % of nameplate kVA |
+| Current | Secondary current ≤ {{lim_current}} % of rated, judged separately from kVA |
+| Voltage | 480 V buses at {{vmin_lim}}–{{vmax_lim}} pu |
 | Fault screen | Bolted three-phase, rms symmetrical, against an illustrative board rating |
 
 | Check | Result |
 |---|---|
-| Load flows converged | {{converged}} |
+| Revisions solved | {{converged}} |
 | Fault current vs hand calculation | Agrees within 0.01 % (`tests/`) |
 | Voltage vs closed-form two-bus solution | Agrees within 1e-5 pu (`tests/`) |
 
@@ -142,7 +120,7 @@ each installed location.
 
 ## 9. Before this could be a real design decision
 
-1. **Get the short-circuit rating of all four 480 V switchboards.**
+1. **Get the short-circuit rating of every 480 V switchboard.**
 2. **Get transformer nameplate impedance and tolerance,** and the utility's maximum and minimum fault levels.
 3. **Add motor contribution and protection settings,** then check sensitivity and coordination.
 4. **Open the export in ETAP** and compare its load flow and fault results with this report.

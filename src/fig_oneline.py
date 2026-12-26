@@ -5,7 +5,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Circle, Polygon, Rectangle
 
+from conclusions import binding, thermal
 from ifc_network import Network
+from screens import FAIL
 from style import CRITICAL, GRAY, INK, SURFACE, save
 
 LW = 1.6
@@ -28,7 +30,7 @@ def draw(net: Network, results: dict[str, dict], board_ka: float, title: str,
         ax.plot(xs, ys, color=color, lw=lw, solid_capstyle="butt", zorder=2)
 
     text(4, 70, title, 14, weight="bold")
-    text(4, 67.3, f"Drawn from the port connections in {net.file}. ▲ marks loading above 100 % or "
+    text(4, 67.3, f"Drawn from the port connections in {net.file}. ▲ marks loading or current above 100 %, or "
          f"fault current above the illustrative {board_ka:g} kA screen.", 9, GRAY)
 
     ax.add_patch(Circle((50, 60), 2.7, fc=SURFACE, ec=INK, lw=LW, zorder=3))
@@ -46,7 +48,7 @@ def draw(net: Network, results: dict[str, dict], board_ka: float, title: str,
 
     for x, tx in zip(xs, txs):
         r = results[tx.name]
-        bad = r["result"] != "pass"
+        bad = thermal(r) == FAIL
         c = CRITICAL if bad else INK
         line([x, x], [51, 42.5])
         for dy in (1.8, -1.8):
@@ -54,12 +56,13 @@ def draw(net: Network, results: dict[str, dict], board_ka: float, title: str,
                                 zorder=3))
         text(x + 4, 40.2, tx.name, 10.5, c, "bold")
         text(x + 4, 38.0, f"{tx.props['RatedKVA']:,.0f} kVA", 8.5, c if bad else GRAY)
-        text(x + 4, 35.8, f"{'▲ ' if bad else ''}{r['loading_pct']:.1f} %", 9.5, c, "bold")
+        text(x + 4, 35.8, f"{'▲ ' if bad else ''}{binding(r['loading_pct'], r['current_pct'], r)}", 9.5, c, "bold")
         line([x, x], [33.7, 26])
         line([x - 4, x + 4], [26, 26], lw=4)
-        over = r["fault_ka"] > board_ka
+        ka = r["fault_ka"]
+        over = ka is not None and ka > board_ka
         text(x + 5, 26, f"{tx.props['SecondaryKV'] * 1e3:g} V", 8.5, GRAY, va="center")
-        text(x + 1.2, 22.4, f"{'▲ ' if over else ''}{r['fault_ka']:.1f} kA fault", 9.5,
+        text(x + 1.2, 22.4, "fault unsolved" if ka is None else f"{'▲ ' if over else ''}{ka:.1f} kA fault", 9.5,
              CRITICAL if over else INK, "bold")
 
         loads = net.fed_by(tx.guid)

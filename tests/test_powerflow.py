@@ -21,12 +21,12 @@ def test_loading_matches_brief(solved):
     rev, _, _, rows = solved
     want = {"A": [102.0, 76.5, 76.5, 76.5], "B": [76.5] * 4}[rev]
     assert [round(r["loading_pct"], 1) for r in rows] == want
-    assert [r["result"] for r in rows] == ["overload" if w > 100 else "pass" for w in want]
+    assert [r["result"] for r in rows] == ["FAIL" if w > 100 else "PASS" for w in want]
 
 
 def test_load_is_served(solved):
     for r in solved[3]:
-        assert r["converged"] and r["served_kw"] == pytest.approx(3000, abs=1e-3)
+        assert r["solved"] and r["served_kw"] == pytest.approx(3000, abs=1e-3)
         assert r["output_kva"] == pytest.approx(3000 / 0.98, abs=1e-3)
 
 

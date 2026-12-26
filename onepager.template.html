@@ -24,24 +24,20 @@ svg .l{fill:none;stroke:#111;stroke-width:1.5}svg .h{fill:none;stroke:var(--blue
 svg .r{fill:var(--soft);stroke:#111}svg text{font-family:"Noto Sans";font-size:11px}svg .m{font-weight:700}svg .k{fill:var(--red);font-weight:700}
 .src{font-size:11.5px;color:#4a4f57;margin-top:9px}
 </style></head><body>
-<h1>A transformer upgrade fixes an overload and pushes fault current past the assumed switchboard rating</h1>
+<h1>{{headline}}</h1>
 <p>Software read three revisions of a building model, found what changed, reran the electrical studies and compared
 the alternatives. The electrical design is synthetic, added to a public 12 MW data center model.</p>
 <div class="kpi">
-<div><b>{{t1_a}} → {{t1_b}} %</b>T1 loading: overload cleared</div>
-<div class="bad"><b>{{ka_a}} → {{ka_b}} kA</b>T1 480 V fault current: {{ka_over}} kA over an illustrative {{board}} kA board</div>
-<div><b>1 property</b>changed in the model: T1 from {{chg_old}} to {{chg_new}} kVA</div>
+{{html:kpi}}
 </div>
 <div class="two">
 <div><h2>The one-line comes from the model</h2>
 {{svg:oneline}}
-<p class="note">Revision B, drawn from IFC port connections. Blue: the changed unit. Red: above {{board}} kA. T2–T4 had this
-problem before the change.</p></div>
-<div><h2>Two designs clear both screens</h2>
+<p class="note">Revision B, drawn from IFC port connections. Blue: the changed unit. Red: above {{board}} kA.</p></div>
+<div><h2>{{pass_title}}</h2>
 <table><tr><th>Design</th><th class="n">Worst loading</th><th class="n">Worst fault</th><th class="n">Board, assumed</th></tr>
 {{rows:options}}</table>
-<p class="note">C uses 7 % impedance on all four transformers. It holds until the utility reaches {{c_src}} MVA at nominal impedance and leaves
-{{c_head}} kA for motor contribution, which is not modeled. B+ holds at any utility strength.</p></div>
+<p class="note">{{pass_note}}</p></div>
 </div>
 <div class="two" style="grid-template-columns:1fr 1fr">
 <div><h2>What the building model did not contain</h2>
@@ -51,14 +47,13 @@ problem before the change.</p></div>
 <li>Utility strength and protection settings</li>
 <li>Data hall spaces. Its four spaces cover the whole floor.</li></ul></div>
 <div><h2>What to do next</h2>
-<ul><li>Confirm the rating of all four 480 V boards.</li>
+<ul><li>Confirm the rating of every 480 V board.</li>
 <li>Get nameplate impedance and utility fault levels.</li>
-<li>Choose between C and B+ with motor contribution and protection settings included.</li></ul></div>
+<li>Compare designs again with motor contribution and protection settings included.</li></ul></div>
 </div>
 <h2>Tested on models written by others</h2>
-<p style="font-size:13px;margin-bottom:14px">In two public Revit exports, the software rebuilt {{rv_panels}} panels from circuit data and matched Revit's own
-load totals within {{rv_diff}} VA. It found exported power {{rv_factor}} times too large and corrected it. Neither model held enough data to solve.</p>
-<div class="lim"><b>Limits.</b> No electrical value came from the original model: {{n_enriched}} were added as design data and
+<p style="font-size:13px;margin-bottom:14px">{{revit_line}}</p>
+<div class="lim"><b>Limits.</b> {{n_original_text}} electrical values came from the original model, {{n_enriched}} were added as design data and
 {{n_assumed}} are engineering assumptions, each with a recorded source. Actual switchboard ratings are unverified. Cables, motors,
 UPSs, protection and arc flash are not modeled. The ETAP export has not been opened in ETAP.</div>
 <p class="src">Source: github.com/sabrooks/bim-to-grid, report.md. IfcOpenShell and OpenDSS.</p>

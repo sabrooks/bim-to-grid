@@ -11,7 +11,7 @@ unintended consequences and produce an updated engineering review. It uses IFC, 
 - **One property changes.** T1 goes from 3 to 4 MVA, and its loading falls from 102.0 % to 76.5 %.
 - **Fault current rises by 28 %,** from 54.8 to 70.0 kA, exceeding an illustrative 65 kA switchboard rating by 5 kA.
   T2–T4 already had the same concern.
-- **Two designs clear both screens:** 7 % impedance on all four transformers (59.1 kA), or 100 kA switchboards.
+- **Two designs pass every screen:** 7 % impedance on all four transformers (59.1 kA), or 100 kA switchboards.
 - **Actual switchboard ratings are unverified,** because the building model contains none.
 
 **[Read the design review](report.md)**
@@ -57,8 +57,17 @@ uv run python src/build_report.py   # figures, one-page summary and report.md
 uv run pytest
 ```
 
-To review a different change, edit a revision's IFC file and rerun `run_study.py`. `build_report.py` stops if the
-results no longer match the report's narrative. `src/make_revisions.py` restores the revisions.
+To review a different change, edit a revision's IFC file and rerun `run_study.py`, then `build_report.py`. The
+report's conclusions are written from the new results. This README and the summary at the top of it are not.
+`src/make_revisions.py` restores the revisions.
+
+Every check ends in one of three outcomes:
+
+| Outcome | Meaning |
+|---|---|
+| **PASS** | Meets the defined criteria |
+| **FAIL** | Violates a defined criterion |
+| **INDETERMINATE** | Not enough valid information to evaluate. No numbers are shown, and any earlier OpenDSS model and export are deleted |
 
 ## Layout
 
@@ -74,6 +83,7 @@ results no longer match the report's narrative. `src/make_revisions.py` restores
 | `src/ifc_network.py` | Reads the network from an IFC file and lists what is missing or inconsistent |
 | `src/revit_reader.py` | Rebuilds panels from a Revit export and checks them against Revit's totals |
 | `src/powerflow.py` | Writes the OpenDSS model and solves load flow and faults |
+| `src/screens.py`, `src/conclusions.py` | The three outcomes, and every conclusion written from results |
 | `src/export_psse.py` | Writes the ETAP export |
 | `src/compare.py`, `src/options.py` | Changes between revisions, and the design comparison |
 | `src/provenance.py` | Records the source of every parameter |

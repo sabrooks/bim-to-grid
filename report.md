@@ -2,15 +2,11 @@
 
 **Automated design review from BIM · 12 MW data center · three IFC revisions · synthetic electrical design**
 
-**Replacing T1 fixes its overload and raises its fault current past the assumed switchboard rating.**
-The change from 3,000 to 4,000 kVA cuts loading from 102.0 % to 76.5 %. Available fault current at its
-480 V bus rises by 28 %, from 54.8 to 70.0 kA, exceeding the illustrative 65 kA switchboard rating by
-5 kA. One edited property in the building model has more than one engineering consequence.
+**Revision B clears the overload at T1 but raises fault current at T1 past the assumed 65 kA switchboard rating.** At T1, loading goes from 102.0 % to 76.5 % and available fault current rises by 28 %, from 54.8 to 70.0 kA, 5.0 kA above the illustrative 65 kA switchboard rating.
 
-- **The same concern already existed at T2, T3 and T4.** They are at 70.0 kA in every revision before C, so all
-  four transformers must be addressed.
-- **Two designs clear every screen:** transformers at 7 % impedance (C), or switchboards rated 100 kA (B+).
-- **Actual switchboard ratings are unverified.** The IFC contains none. The 65 kA screen is an
+- **The fault-duty concern also exists in revision A.** T2, T3 and T4 are already above 65 kA there.
+- **Two designs pass every screen:** B+ (capacity upgrade, 100 kA boards) and C (higher impedance).
+- **Actual switchboard ratings are INDETERMINATE.** The IFC contains none. The 65 kA screen is an
   assumption taken from the [protection study](https://github.com/sabrooks/dc-protection).
 
 *The building is a public sample. Its electrical equipment is a synthetic design added for this study.
@@ -18,36 +14,36 @@ Tables and results are generated from [`results/`](results) by `src/build_report
 
 ## 1. Design comparison
 
-| Design | Transformers | Board rating | Loading | 480 V fault current | Loading screen | Fault-duty screen |
-|---|---|---|---|---|---|---|
-| **A** Original | T1 3 MVA, others 4 MVA, 5.73 % | 65 kA* | 102.0 % | 70.0 kA | **Fail**, 1 of 4 units | **Fail**, 3 of 4 buses |
-| **B** Capacity upgrade | 4 MVA, 5.73 % | 65 kA* | 76.5 % | 70.0 kA | Pass | **Fail**, 4 of 4 buses |
-| **B+** Capacity upgrade, 100 kA boards | 4 MVA, 5.73 % | 100 kA* | 76.5 % | 70.0 kA | Pass | Pass |
-| **C** Higher impedance | 4 MVA, 7.00 % | 65 kA* | 76.5 % | 59.1 kA | Pass | Pass |
+Every check has one of three outcomes: **PASS** meets the criterion, **FAIL** violates it, and
+**INDETERMINATE** means the model does not hold enough valid information to say.
 
-\* Illustrative. Values are the worst of the four transformers.
+| Design | Transformers | Board rating | Worst loading | Worst current | Worst fault current | Loading | Current | Voltage | Fault duty | Outcome |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **A** Original | T1 3 MVA, T2, T3 and T4 4 MVA, 5.73 % | 65 kA* | 102.0 % | 105.5 % | 70.0 kA | **FAIL**, 1 of 4 | **FAIL**, 1 of 4 | PASS | **FAIL**, 3 of 4 | **FAIL** |
+| **B** Capacity upgrade | 4 MVA, 5.73 % | 65 kA* | 76.5 % | 78.7 % | 70.0 kA | PASS | PASS | PASS | **FAIL**, 4 of 4 | **FAIL** |
+| **B+** Capacity upgrade, 100 kA boards | 4 MVA, 5.73 % | 100 kA* | 76.5 % | 78.7 % | 70.0 kA | PASS | PASS | PASS | PASS | PASS |
+| **C** Higher impedance | 4 MVA, 7.00 % | 65 kA* | 76.5 % | 78.9 % | 59.1 kA | PASS | PASS | PASS | PASS | PASS |
+
+\* Illustrative. Values are the worst of the transformers; counts are transformers that fail.
 
 | Check | A | B | B+ | C |
 |---|---|---|---|---|
 | Fault current with impedance at low tolerance, kA | 74.7 | 74.7 | 74.7 | 63.2 |
+| Fault duty at low tolerance | **FAIL** | **FAIL** | PASS | PASS |
 | Utility strength at which the board rating is reached, MVA | 239 | 239 | Never | 995 |
+| Smallest impedance that passes at nominal, % | 6.3 | 6.3 | 3.7 | 6.3 |
 | Lowest 480 V bus, pu | 0.967 | 0.973 | 0.973 | 0.970 |
 | Transformer losses, kW | 64.6 | 59.4 | 59.4 | 59.8 |
 | Transformer reactive losses, kvar | 614 | 564 | 564 | 695 |
 | Minimum fault current, × transformer rated | 8.9 | 8.9 | 8.9 | 7.9 |
 
-**Neither passing design is recommended without equipment data.** They trade off differently:
+**No passing design is recommended without equipment data.** Switchboard ratings, nameplate impedance and utility strength are all assumed.
 
-- **C, higher impedance,** keeps 65 kA boards with 5.9 kA to spare. That margin has to cover motor
-  contribution, which is not modeled. It holds with impedance 7.5 % under nameplate (63.2 kA). A stronger utility
-  would undo it: at 995 MVA with nominal impedance, or 431 MVA with impedance 7.5 % low.
-- **B+, 100 kA boards,** passes at any utility strength (84 kA from an infinite source), but the higher fault
-  current remains for every downstream device to handle.
-- **C costs little in normal operation.** Voltage falls from 0.973 to 0.970 pu and losses stay near
-  60 kW, because resistance was held at 0.6 %. Reactive losses rise by 130 kvar.
-- **C also lowers minimum fault current,** from 8.9 to 7.9 times transformer rated current. This is for a
-  line-to-line fault with a 100 MVA utility. The model has no relay or trip settings, so protection
-  sensitivity is unverified.
+- **A, original,** fails kVA loading at 1 of 4 transformers, rated current at 1 of 4 transformers and fault duty at 3 of 4 transformers.
+- **B, capacity upgrade,** fails fault duty at 4 of 4 transformers.
+- **B+, capacity upgrade, 100 kA boards,** passes every screen, with 30.0 kA of fault-duty margin. That margin has to cover motor contribution, which is not modeled. With impedance 7.5 % under nameplate it still passes: 74.7 kA against 100 kA. No utility strength reaches the rating at nominal impedance: an infinite source gives 84 kA. Its fault current is 10.9 kA higher than C's, and every downstream device must handle it.
+- **C, higher impedance,** passes every screen, with 5.9 kA of fault-duty margin. That margin has to cover motor contribution, which is not modeled. With impedance 7.5 % under nameplate it still passes: 63.2 kA against 65 kA. A utility above 995 MVA would undo it at nominal impedance, or above 431 MVA with impedance 7.5 % low.
+- **Moving from B to C:** the lowest 480 V bus falls from 0.973 to 0.970 pu, transformer loss stays near 60 kW, and reactive loss rises from 564 to 695 kvar. Minimum fault current falls from 8.9 to 7.9 times rated, for a line-to-line fault with a 100 MVA utility. The model has no trip settings, so protection sensitivity is indeterminate.
 
 ![Figure 3](figures/fig3_source_strength.png)
 
@@ -77,23 +73,22 @@ also compared by name and properties: from A to B, 1 of 1,504 products edited, 0
 
 ![Figure 2](figures/fig2_revisions.png)
 
-| Revision | Unit | Rated kVA | Output kVA | Loading, % | Current, % | Voltage, pu | Fault, kA | Loading and voltage |
-|---|---|---|---|---|---|---|---|---|
-| A | T1 | 3,000 | 3,061 | 102.0 | 105.5 | 0.967 | 54.8 | **overload** |
-| A | T2 | 4,000 | 3,061 | 76.5 | 78.7 | 0.973 | 70.0 | pass |
-| A | T3 | 4,000 | 3,061 | 76.5 | 78.7 | 0.973 | 70.0 | pass |
-| A | T4 | 4,000 | 3,061 | 76.5 | 78.7 | 0.973 | 70.0 | pass |
-| B | T1 | 4,000 | 3,061 | 76.5 | 78.7 | 0.973 | 70.0 | pass |
-| B | T2 | 4,000 | 3,061 | 76.5 | 78.7 | 0.973 | 70.0 | pass |
-| B | T3 | 4,000 | 3,061 | 76.5 | 78.7 | 0.973 | 70.0 | pass |
-| B | T4 | 4,000 | 3,061 | 76.5 | 78.7 | 0.973 | 70.0 | pass |
-| C | T1 | 4,000 | 3,061 | 76.5 | 78.9 | 0.970 | 59.1 | pass |
-| C | T2 | 4,000 | 3,061 | 76.5 | 78.9 | 0.970 | 59.1 | pass |
-| C | T3 | 4,000 | 3,061 | 76.5 | 78.9 | 0.970 | 59.1 | pass |
-| C | T4 | 4,000 | 3,061 | 76.5 | 78.9 | 0.970 | 59.1 | pass |
+| Revision | Unit | Rated kVA | Output kVA | Loading, % | Current, % | Voltage, pu | Fault, kA | Loading | Current | Voltage |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A | T1 | 3,000 | 3,061 | 102.0 | 105.5 | 0.967 | 54.8 | **FAIL** | **FAIL** | PASS |
+| A | T2 | 4,000 | 3,061 | 76.5 | 78.7 | 0.973 | 70.0 | PASS | PASS | PASS |
+| A | T3 | 4,000 | 3,061 | 76.5 | 78.7 | 0.973 | 70.0 | PASS | PASS | PASS |
+| A | T4 | 4,000 | 3,061 | 76.5 | 78.7 | 0.973 | 70.0 | PASS | PASS | PASS |
+| B | T1 | 4,000 | 3,061 | 76.5 | 78.7 | 0.973 | 70.0 | PASS | PASS | PASS |
+| B | T2 | 4,000 | 3,061 | 76.5 | 78.7 | 0.973 | 70.0 | PASS | PASS | PASS |
+| B | T3 | 4,000 | 3,061 | 76.5 | 78.7 | 0.973 | 70.0 | PASS | PASS | PASS |
+| B | T4 | 4,000 | 3,061 | 76.5 | 78.7 | 0.973 | 70.0 | PASS | PASS | PASS |
+| C | T1 | 4,000 | 3,061 | 76.5 | 78.9 | 0.970 | 59.1 | PASS | PASS | PASS |
+| C | T2 | 4,000 | 3,061 | 76.5 | 78.9 | 0.970 | 59.1 | PASS | PASS | PASS |
+| C | T3 | 4,000 | 3,061 | 76.5 | 78.9 | 0.970 | 59.1 | PASS | PASS | PASS |
+| C | T4 | 4,000 | 3,061 | 76.5 | 78.9 | 0.970 | 59.1 | PASS | PASS | PASS |
 
-- **Current is tighter than kVA.** The 480 V bus sits below nominal voltage, so T1 carries 3,807 A in
-  revision A. That is 105.5 % of rated current, against 102.0 % of rated kVA.
+- **Current is tighter than kVA.** The 480 V bus sits below nominal voltage, so T1 carries 3,807 A in revision A. That is 105.5 % of rated current, against 102.0 % of rated kVA.
 - **Voltage is not a constraint.** The lowest 480 V bus is 0.967 pu, against a 0.95 pu limit.
 
 ## 4. Where every parameter came from
@@ -134,11 +129,8 @@ Blocking findings stop the solve. Review findings need a person to look at them.
 | review | A, B, C | Power system | 9 of 9 items have no position, so cable lengths cannot be derived |
 | review | A, B, C | 480 V buses | No switchboard or short-circuit rating in the model, so available fault current cannot be judged |
 
-Two findings show why a building model cannot be converted blindly:
-
-- **None of the 64 port connections is electrical.** 32 belong to HVAC Supply and 32 belong to Fire Protection.
-- **The four modeled spaces are not the data halls.** Together they cover the whole building footprint. The
-  published program gives the halls 39,000 sf.
+- **None of the published model's 64 port connections is electrical.** 32 belong to HVAC Supply and 32 belong to Fire Protection. Reading them as wiring would give a false network.
+- **The modeled spaces are not the data halls.** Together they cover the whole building footprint. The published program gives the halls 39,000 sf.
 
 | IFC contents | Published | Revisions |
 |---|---:|---:|
@@ -163,16 +155,12 @@ unmodified.
 | Panels found, levels of hierarchy | 2, 1 | 30, 3 |
 | Elements assigned to a panel | 81 | 2,040 |
 | Connected load, kVA | 304.3 | 337.7 |
-| Solvable? | No | No |
+| Power flow | **INDETERMINATE** | **INDETERMINATE** |
 
-- **The port-based reader finds nothing in either file.** These exports contain no electrical ports at all. A separate
-  reader rebuilds circuiting from Revit's `Panel` and `Supply From` text.
-- **The rebuilt panels match Revit.** Revit exports the connected load it calculated for each panel. Summing loads up
-  the rebuilt hierarchy gives the same figure for all 32 panels, within 0.001 VA.
-- **Exported power is 10.764 times too large.** Revit wrote its internal units, where ft² replaces m². Its
-  ampere values are correct, which is how the reader detects and removes the error.
-- **Neither model can be solved, and the software says so.** They contain no utility source, transformer
-  ratings or impedances.
+- **The port-based reader finds nothing in either file.** These exports contain no electrical ports at all. A separate reader rebuilds circuiting from Revit's `Panel` and `Supply From` text.
+- **The rebuilt panels match Revit.** Revit exports the connected load it calculated for each panel. Summing loads up the rebuilt hierarchy agrees within 1 VA for 32 of 32 panels; the largest difference is 0.001 VA.
+- **Exported power is 10.764 times too large.** Revit wrote its internal units, where ft² replaces m². Its ampere values are correct, which is how the reader detects and removes the error.
+- **Duplex and Clinic are indeterminate, and the software says so.** They hold no network data the study can solve.
 
 This validates reading of equipment, panel hierarchy and connected load. It does not validate a power flow
 from an independent model. Both files come from one Revit version, and Revit's own totals are the
@@ -198,14 +186,16 @@ ground-fault studies from it.
 | Item | Value |
 |---|---|
 | Utility | 13.8 kV, 350 MVA, X/R = 10, 1.0 pu |
-| Transformers | Delta to grounded wye, R = 0.6 %, X = 5.7 % (6.97 % in C), no-load losses neglected |
-| Loads | 3 MW per hall, 0.98 lagging, balanced, constant power |
-| Pass criteria | Output ≤ 100 % of nameplate; 480 V buses at 0.95–1.05 pu |
+| Transformers | Delta to grounded wye, no-load losses neglected. A: T1 3 MVA, T2, T3 and T4 4 MVA, 5.73 %; B: 4 MVA, 5.73 %; C: 4 MVA, 7.00 % |
+| Loads | 3 MW each, 0.98 power factor, lagging, balanced, constant power |
+| Loading | Output ≤ 100 % of nameplate kVA |
+| Current | Secondary current ≤ 100 % of rated, judged separately from kVA |
+| Voltage | 480 V buses at 0.95–1.05 pu |
 | Fault screen | Bolted three-phase, rms symmetrical, against an illustrative board rating |
 
 | Check | Result |
 |---|---|
-| Load flows converged | 3 of 3 |
+| Revisions solved | 3 of 3 |
 | Fault current vs hand calculation | Agrees within 0.01 % (`tests/`) |
 | Voltage vs closed-form two-bus solution | Agrees within 1e-5 pu (`tests/`) |
 
@@ -216,7 +206,7 @@ each installed location.
 
 ## 9. Before this could be a real design decision
 
-1. **Get the short-circuit rating of all four 480 V switchboards.**
+1. **Get the short-circuit rating of every 480 V switchboard.**
 2. **Get transformer nameplate impedance and tolerance,** and the utility's maximum and minimum fault levels.
 3. **Add motor contribution and protection settings,** then check sensitivity and coordination.
 4. **Open the export in ETAP** and compare its load flow and fault results with this report.
