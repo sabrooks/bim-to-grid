@@ -11,12 +11,11 @@ from style import CRITICAL, GRAY, INK, SURFACE, save
 LW = 1.6
 
 
-def draw(net: Network, results: dict[str, dict], changes: list[dict], title: str,
+def draw(net: Network, results: dict[str, dict], board_ka: float, title: str,
          name="fig1_oneline.png"):
-    """results: loading row per transformer name. changes: rows from results/changes.csv."""
+    """results: loading row per transformer name. board_ka: screen for 480 V fault current."""
     txs = net.of("transformer")
     board = net.of("board")[0]
-    edits = {c["guid"]: c for c in changes if c["field"] == "RatedKVA"}
     fig, ax = plt.subplots(figsize=(10, 7.4))
     fig.subplots_adjust(0, 0, 1, 1)
     ax.set(xlim=(0, 100), ylim=(0, 74))
@@ -29,8 +28,8 @@ def draw(net: Network, results: dict[str, dict], changes: list[dict], title: str
         ax.plot(xs, ys, color=color, lw=lw, solid_capstyle="butt", zorder=2)
 
     text(4, 70, title, 14, weight="bold")
-    text(4, 67.3, f"Drawn from the port connections in {net.file}. Loading is OpenDSS output kVA "
-         "as % of nameplate.", 9, GRAY)
+    text(4, 67.3, f"Drawn from the port connections in {net.file}. ▲ marks loading above 100 % or "
+         f"fault current above the illustrative {board_ka:g} kA screen.", 9, GRAY)
 
     ax.add_patch(Circle((50, 60), 2.7, fc=SURFACE, ec=INK, lw=LW, zorder=3))
     t = np.linspace(-1, 1, 60)
@@ -56,12 +55,12 @@ def draw(net: Network, results: dict[str, dict], changes: list[dict], title: str
         text(x + 4, 40.2, tx.name, 10.5, c, "bold")
         text(x + 4, 38.0, f"{tx.props['RatedKVA']:,.0f} kVA", 8.5, c if bad else GRAY)
         text(x + 4, 35.8, f"{'▲ ' if bad else ''}{r['loading_pct']:.1f} %", 9.5, c, "bold")
-        if tx.guid in edits:
-            e = edits[tx.guid]
-            text(x + 4, 32.4, f"Rev B: {float(e['new']):,.0f} kVA", 8.5, weight="bold")
         line([x, x], [33.7, 26])
         line([x - 4, x + 4], [26, 26], lw=4)
+        over = r["fault_ka"] > board_ka
         text(x + 5, 26, f"{tx.props['SecondaryKV'] * 1e3:g} V", 8.5, GRAY, va="center")
+        text(x + 1.2, 22.4, f"{'▲ ' if over else ''}{r['fault_ka']:.1f} kA fault", 9.5,
+             CRITICAL if over else INK, "bold")
 
         loads = net.fed_by(tx.guid)
         for i, load in enumerate(loads):

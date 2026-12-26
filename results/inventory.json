@@ -52,14 +52,45 @@
         "Fire Protection": 32,
         "Power": 8
       }
+    },
+    "C": {
+      "schema": "IFC4",
+      "counts": {
+        "IfcSpace": 4,
+        "IfcDistributionSystem": 8,
+        "IfcDistributionPort": 141,
+        "IfcRelConnectsPorts": 72,
+        "IfcCableCarrierSegment": 1,
+        "IfcTransformer": 4,
+        "IfcElectricDistributionBoard": 1,
+        "IfcElectricAppliance": 4
+      },
+      "connections": {
+        "HVAC Supply": 32,
+        "Fire Protection": 32,
+        "Power": 8
+      }
     }
   },
-  "A_to_B": {
-    "compared": 1504,
-    "added": 0,
-    "removed": 0,
-    "edited": [
-      "0SgcZ3DWHHexoeYS0x9bUA"
-    ]
+  "steps": {
+    "A-B": {
+      "compared": 1504,
+      "added": 0,
+      "removed": 0,
+      "edited": [
+        "0SgcZ3DWHHexoeYS0x9bUA"
+      ]
+    },
+    "B-C": {
+      "compared": 1504,
+      "added": 0,
+      "removed": 0,
+      "edited": [
+        "0SgcZ3DWHHexoeYS0x9bUA",
+        "2JeVAXDbbT7QBeuvmuZnJh",
+        "2yN50yVv9PmwUJC3ERF96B",
+        "3NMc5$x4HQfvzPzK3soPah"
+      ]
+    }
   }
 }

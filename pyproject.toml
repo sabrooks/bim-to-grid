@@ -10,10 +10,13 @@ dependencies = [
     "ifcopenshell>=0.8.3,<0.10",
     "matplotlib>=3.10",
     "polars>=1.30",
+    "xlsxwriter>=3.3.7",
 ]
 
 [dependency-groups]
 dev = [
+    "openpyxl>=3.1.5",
+    "pypowsybl>=1.18.0",
     "pytest>=8",
     "ruff>=0.12",
 ]

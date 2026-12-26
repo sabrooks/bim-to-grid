@@ -89,10 +89,10 @@ def test_duplicate_name_blocks(edited):
     assert any("more than once" in f.message for f in net.blocking)
 
 
-def test_load_change_against_programme_is_flagged(edited):
+def test_load_change_against_program_is_flagged(edited):
     net = edited(lambda m: set_prop(m, "IT1", KW=3500.0))
     assert not net.blocking
-    assert any(f.item == "IT1" and f.check == "programme" for f in net.findings)
+    assert any(f.item == "IT1" and f.check == "program" for f in net.findings)
 
 
 def test_revision_change_is_one_property():
@@ -123,6 +123,7 @@ def test_compare_finds_removed_and_added(edited):
 
 
 def test_rebuild_reproduces_the_committed_revisions(tmp_path):
-    build({r: tmp_path / f"{r}.ifc" for r in ("A", "B")})
-    assert (tmp_path / "A.ifc").read_bytes() == A.read_bytes()
-    assert (tmp_path / "B.ifc").read_bytes() == B.read_bytes()
+    build({r: tmp_path / f"{r}.ifc" for r in "ABC"})
+    for r in "ABC":
+        committed = REPO / "model" / f"rev_{r}.ifc"
+        assert (tmp_path / f"{r}.ifc").read_bytes() == committed.read_bytes()

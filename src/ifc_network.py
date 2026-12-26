@@ -69,8 +69,16 @@ class Network:
         return sorted((x for x in self.items.values() if x.parent == guid), key=lambda x: x.name)
 
 
+def by_type(m, ifc_class):
+    """Like m.by_type, but empty when the file's schema has no such class (IFC2x3)."""
+    try:
+        return m.by_type(ifc_class)
+    except RuntimeError:
+        return ()
+
+
 def power_systems(m):
-    return [s for s in m.by_type("IfcDistributionSystem")
+    return [s for s in by_type(m, "IfcDistributionSystem")
             if s.Name == "Power" and s.PredefinedType == "ELECTRICAL"]
 
 
@@ -81,7 +89,7 @@ def inventory(m) -> dict:
         element = get_port_element(rel.RelatingPort)
         systems = get_element_systems(element) if element else []
         owners[systems[0].Name if systems else "none"] += 1
-    counts = {c: len(m.by_type(c)) for c in (
+    counts = {c: len(by_type(m, c)) for c in (
         "IfcSpace", "IfcDistributionSystem", "IfcDistributionPort", "IfcRelConnectsPorts",
         "IfcCableCarrierSegment", "IfcTransformer", "IfcElectricDistributionBoard",
         "IfcElectricAppliance")}
@@ -188,8 +196,8 @@ def _check_paths(net, flag):
 
 
 def _check_spaces(net, m, flag):
-    """Compare loads with the building's spaces and with the published programme."""
-    prog = CONFIG["programme"]
+    """Compare loads with the building's spaces and with the published program."""
+    prog = CONFIG["program"]
     served = Counter(x.space for x in net.of("load"))
     for x in net.of("load"):
         if x.space not in net.spaces:
@@ -198,19 +206,19 @@ def _check_spaces(net, m, flag):
         if served[guid] != 1:
             flag("review", "space", name, f"Served by {served[guid]} loads, expected 1")
     if len(net.spaces) != prog["halls"]:
-        flag("review", "programme", net.file,
-             f"{len(net.spaces)} spaces against {prog['halls']} data halls in the programme")
+        flag("review", "program", net.file,
+             f"{len(net.spaces)} spaces against {prog['halls']} data halls in the program")
     for x in net.of("load"):
         kw = x.props.get("KW")
         if isinstance(kw, (int, float)) and abs(kw / 1e3 - prog["hall_mw"]) > 1e-6:
-            flag("review", "programme", x.name,
-                 f"{kw / 1e3:g} MW against {prog['hall_mw']:g} MW per hall in the programme")
+            flag("review", "program", x.name,
+                 f"{kw / 1e3:g} MW against {prog['hall_mw']:g} MW per hall in the program")
     area = sum((get_pset(s, "Qto_SpaceBaseQuantities") or {}).get("NetFloorArea") or 0
                for s in m.by_type("IfcSpace")) * SF_PER_M2
     hall = prog["data_hall_sf"]
     if abs(area - hall) > hall * prog["area_tol_pct"] / 100:
         whole = abs(area - prog["gross_sf"]) <= prog["gross_sf"] * prog["area_tol_pct"] / 100
-        flag("review", "programme", "Spaces",
-             f"Spaces total {area:,.0f} sf against {hall:,} sf of data hall in the programme"
+        flag("review", "program", "Spaces",
+             f"Spaces total {area:,.0f} sf against {hall:,} sf of data hall in the program"
              + ("; they match the gross building, so each is a quarter of the floor, not a hall"
                 if whole else ""))

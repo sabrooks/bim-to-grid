@@ -1,2 +1,6 @@
-guid,item,kind,change,field,old,new
-0SgcZ3DWHHexoeYS0x9bUA,T1,transformer,property,RatedKVA,3000.0,4000.0
+step,guid,item,kind,change,field,old,new
+A-B,0SgcZ3DWHHexoeYS0x9bUA,T1,transformer,property,RatedKVA,3000.0,4000.0
+B-C,0SgcZ3DWHHexoeYS0x9bUA,T1,transformer,property,Xpct,5.7,6.9742
+B-C,2JeVAXDbbT7QBeuvmuZnJh,T2,transformer,property,Xpct,5.7,6.9742
+B-C,2yN50yVv9PmwUJC3ERF96B,T4,transformer,property,Xpct,5.7,6.9742
+B-C,3NMc5$x4HQfvzPzK3soPah,T3,transformer,property,Xpct,5.7,6.9742

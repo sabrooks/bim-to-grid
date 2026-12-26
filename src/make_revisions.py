@@ -1,9 +1,9 @@
-"""Write the two synthetic electrical revisions into copies of the published IFC file.
+"""Write the synthetic electrical revisions into copies of the published IFC file.
     uv run python src/make_revisions.py
 
 This stands in for the electrical designer. Nothing downstream reads the [fixture] values: the
 study sees only the IFC files. New GlobalIds are derived from a fixed namespace so a rebuild
-gives the same files and the same equipment identity in both revisions.
+gives the same files and the same equipment identity in every revision.
 """
 
 import uuid
@@ -37,10 +37,10 @@ def build(out: dict[str, Path]):
         system.connect_port(m, port1=p, port2=q, direction="SOURCE")
 
     board, _ = add("IfcElectricDistributionBoard", "MV", **fx["board"])
-    t1 = None
+    psets = {}
     for i, room in enumerate(sorted(m.by_type("IfcSpace"), key=lambda s: s.Name), start=1):
         tx, ps = add("IfcTransformer", f"T{i}", **fx["transformer"])
-        t1 = t1 or ps
+        psets[tx.Name] = ps
         load, _ = add("IfcElectricAppliance", f"IT{i}", RoomGuid=room.GlobalId, **fx["load"])
         feed(board, tx)
         feed(tx, load)
@@ -54,10 +54,12 @@ def build(out: dict[str, Path]):
         rel.RelatedObjects = sorted(rel.RelatedObjects, key=lambda e: e.id())
 
     for rev, path in out.items():
-        pset.edit_pset(m, pset=t1, properties={"RatedKVA": fx["t1_kva"][rev]})
+        for target, props in fx["edits"][rev].items():
+            for ps in psets.values() if target == "*" else [psets[target]]:
+                pset.edit_pset(m, pset=ps, properties=dict(props))   # the call empties it
         m.write(str(path))
 
 
 if __name__ == "__main__":
-    build({r: REPO / CONFIG["models"][r] for r in ("A", "B")})
-    print("rev_A.ifc and rev_B.ifc written")
+    build({r: REPO / CONFIG["models"][r] for r in CONFIG["fixture"]["edits"]})
+    print("revisions written")

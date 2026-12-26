@@ -70,7 +70,7 @@ def load_flow(net: Network, path: Path) -> list[dict]:
         loads = net.fed_by(tx.guid)
         rated, kv = tx.props["RatedKVA"], tx.props["SecondaryKV"]
         p, q, amps = _element(f"Transformer.{tx.name}", 2)
-        loss_kw = c.ActiveCktElement.Losses[0] / 1e3
+        loss_kw, loss_kvar = (x / 1e3 for x in c.ActiveCktElement.Losses)
         served = sum(_element(f"Load.{x.name}", 1)[0] for x in loads)
         c.SetActiveBus(f"{tx.name}_lv")
         v = c.ActiveBus.puVmagAngle[0::2]
@@ -89,7 +89,7 @@ def load_flow(net: Network, path: Path) -> list[dict]:
             "rated_kva": rated, "demand_kw": demand, "served_kw": served,
             "output_kva": hypot(p, q), "loading_pct": pct,
             "current_pct": 100 * amps / (rated / (sqrt(3) * kv)),
-            "v_min_pu": min(v), "loss_kw": loss_kw,
+            "v_min_pu": min(v), "loss_kw": loss_kw, "loss_kvar": loss_kvar,
             "converged": bool(c.Solution.Converged), "result": "; ".join(fails) or "pass"})
     return rows
 

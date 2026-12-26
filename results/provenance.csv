@@ -1,0 +1,118 @@
+revision,item,guid,parameter,value,source,basis,stored_in
+A,MV,0H5JjCd4XG4QomSwIJPHBR,LineKV,13.8,enrichment,Synthetic electrical design,rev_A.ifc
+A,MV,0H5JjCd4XG4QomSwIJPHBR,FaultMVA,350.0,assumption,"Utility strength, upper value in dc-protection",rev_A.ifc
+A,MV,0H5JjCd4XG4QomSwIJPHBR,SourceXR,10.0,assumption,As in dc-protection,rev_A.ifc
+A,IT1,1qSy9T1V5MovjkDJ9gifKh,RoomGuid,26st$wVVnA$u1TAo3OfLae,enrichment,One load assigned to each modeled space,rev_A.ifc
+A,IT1,1qSy9T1V5MovjkDJ9gifKh,KW,3000.0,enrichment,"Published program, 3 MW per hall",rev_A.ifc
+A,IT1,1qSy9T1V5MovjkDJ9gifKh,PF,0.98,assumption,"Lagging, as in the related studies",rev_A.ifc
+A,IT1,1qSy9T1V5MovjkDJ9gifKh,supply,T1,enrichment,Port connections added with the equipment,rev_A.ifc
+A,IT2,287MH2xoDTCf2Brn6blTK_,RoomGuid,2Un0okZ2D6gAb1q82p5c8Y,enrichment,One load assigned to each modeled space,rev_A.ifc
+A,IT2,287MH2xoDTCf2Brn6blTK_,KW,3000.0,enrichment,"Published program, 3 MW per hall",rev_A.ifc
+A,IT2,287MH2xoDTCf2Brn6blTK_,PF,0.98,assumption,"Lagging, as in the related studies",rev_A.ifc
+A,IT2,287MH2xoDTCf2Brn6blTK_,supply,T2,enrichment,Port connections added with the equipment,rev_A.ifc
+A,IT3,1IoMb7NkfKeeGTkOY6zTCv,RoomGuid,0dGqTaD1zBiePZb$EhwMbv,enrichment,One load assigned to each modeled space,rev_A.ifc
+A,IT3,1IoMb7NkfKeeGTkOY6zTCv,KW,3000.0,enrichment,"Published program, 3 MW per hall",rev_A.ifc
+A,IT3,1IoMb7NkfKeeGTkOY6zTCv,PF,0.98,assumption,"Lagging, as in the related studies",rev_A.ifc
+A,IT3,1IoMb7NkfKeeGTkOY6zTCv,supply,T3,enrichment,Port connections added with the equipment,rev_A.ifc
+A,IT4,2ipnDRDePNMuShx00J6peV,RoomGuid,2kcqpPQ157BAIR$LChkX__,enrichment,One load assigned to each modeled space,rev_A.ifc
+A,IT4,2ipnDRDePNMuShx00J6peV,KW,3000.0,enrichment,"Published program, 3 MW per hall",rev_A.ifc
+A,IT4,2ipnDRDePNMuShx00J6peV,PF,0.98,assumption,"Lagging, as in the related studies",rev_A.ifc
+A,IT4,2ipnDRDePNMuShx00J6peV,supply,T4,enrichment,Port connections added with the equipment,rev_A.ifc
+A,T1,0SgcZ3DWHHexoeYS0x9bUA,RatedKVA,3000.0,enrichment,Synthetic electrical design; varies by revision,rev_A.ifc
+A,T1,0SgcZ3DWHHexoeYS0x9bUA,SecondaryKV,0.48,enrichment,Synthetic electrical design,rev_A.ifc
+A,T1,0SgcZ3DWHHexoeYS0x9bUA,Rpct,0.6,assumption,"Typical transformer, not nameplate data",rev_A.ifc
+A,T1,0SgcZ3DWHHexoeYS0x9bUA,Xpct,5.7,assumption,Typical transformer in A and B; chosen for 7 % impedance in C,rev_A.ifc
+A,T1,0SgcZ3DWHHexoeYS0x9bUA,supply,MV,enrichment,Port connections added with the equipment,rev_A.ifc
+A,T2,2JeVAXDbbT7QBeuvmuZnJh,RatedKVA,4000.0,enrichment,Synthetic electrical design; varies by revision,rev_A.ifc
+A,T2,2JeVAXDbbT7QBeuvmuZnJh,SecondaryKV,0.48,enrichment,Synthetic electrical design,rev_A.ifc
+A,T2,2JeVAXDbbT7QBeuvmuZnJh,Rpct,0.6,assumption,"Typical transformer, not nameplate data",rev_A.ifc
+A,T2,2JeVAXDbbT7QBeuvmuZnJh,Xpct,5.7,assumption,Typical transformer in A and B; chosen for 7 % impedance in C,rev_A.ifc
+A,T2,2JeVAXDbbT7QBeuvmuZnJh,supply,MV,enrichment,Port connections added with the equipment,rev_A.ifc
+A,T3,3NMc5$x4HQfvzPzK3soPah,RatedKVA,4000.0,enrichment,Synthetic electrical design; varies by revision,rev_A.ifc
+A,T3,3NMc5$x4HQfvzPzK3soPah,SecondaryKV,0.48,enrichment,Synthetic electrical design,rev_A.ifc
+A,T3,3NMc5$x4HQfvzPzK3soPah,Rpct,0.6,assumption,"Typical transformer, not nameplate data",rev_A.ifc
+A,T3,3NMc5$x4HQfvzPzK3soPah,Xpct,5.7,assumption,Typical transformer in A and B; chosen for 7 % impedance in C,rev_A.ifc
+A,T3,3NMc5$x4HQfvzPzK3soPah,supply,MV,enrichment,Port connections added with the equipment,rev_A.ifc
+A,T4,2yN50yVv9PmwUJC3ERF96B,RatedKVA,4000.0,enrichment,Synthetic electrical design; varies by revision,rev_A.ifc
+A,T4,2yN50yVv9PmwUJC3ERF96B,SecondaryKV,0.48,enrichment,Synthetic electrical design,rev_A.ifc
+A,T4,2yN50yVv9PmwUJC3ERF96B,Rpct,0.6,assumption,"Typical transformer, not nameplate data",rev_A.ifc
+A,T4,2yN50yVv9PmwUJC3ERF96B,Xpct,5.7,assumption,Typical transformer in A and B; chosen for 7 % impedance in C,rev_A.ifc
+A,T4,2yN50yVv9PmwUJC3ERF96B,supply,MV,enrichment,Port connections added with the equipment,rev_A.ifc
+B,MV,0H5JjCd4XG4QomSwIJPHBR,LineKV,13.8,enrichment,Synthetic electrical design,rev_B.ifc
+B,MV,0H5JjCd4XG4QomSwIJPHBR,FaultMVA,350.0,assumption,"Utility strength, upper value in dc-protection",rev_B.ifc
+B,MV,0H5JjCd4XG4QomSwIJPHBR,SourceXR,10.0,assumption,As in dc-protection,rev_B.ifc
+B,IT1,1qSy9T1V5MovjkDJ9gifKh,RoomGuid,26st$wVVnA$u1TAo3OfLae,enrichment,One load assigned to each modeled space,rev_B.ifc
+B,IT1,1qSy9T1V5MovjkDJ9gifKh,KW,3000.0,enrichment,"Published program, 3 MW per hall",rev_B.ifc
+B,IT1,1qSy9T1V5MovjkDJ9gifKh,PF,0.98,assumption,"Lagging, as in the related studies",rev_B.ifc
+B,IT1,1qSy9T1V5MovjkDJ9gifKh,supply,T1,enrichment,Port connections added with the equipment,rev_B.ifc
+B,IT2,287MH2xoDTCf2Brn6blTK_,RoomGuid,2Un0okZ2D6gAb1q82p5c8Y,enrichment,One load assigned to each modeled space,rev_B.ifc
+B,IT2,287MH2xoDTCf2Brn6blTK_,KW,3000.0,enrichment,"Published program, 3 MW per hall",rev_B.ifc
+B,IT2,287MH2xoDTCf2Brn6blTK_,PF,0.98,assumption,"Lagging, as in the related studies",rev_B.ifc
+B,IT2,287MH2xoDTCf2Brn6blTK_,supply,T2,enrichment,Port connections added with the equipment,rev_B.ifc
+B,IT3,1IoMb7NkfKeeGTkOY6zTCv,RoomGuid,0dGqTaD1zBiePZb$EhwMbv,enrichment,One load assigned to each modeled space,rev_B.ifc
+B,IT3,1IoMb7NkfKeeGTkOY6zTCv,KW,3000.0,enrichment,"Published program, 3 MW per hall",rev_B.ifc
+B,IT3,1IoMb7NkfKeeGTkOY6zTCv,PF,0.98,assumption,"Lagging, as in the related studies",rev_B.ifc
+B,IT3,1IoMb7NkfKeeGTkOY6zTCv,supply,T3,enrichment,Port connections added with the equipment,rev_B.ifc
+B,IT4,2ipnDRDePNMuShx00J6peV,RoomGuid,2kcqpPQ157BAIR$LChkX__,enrichment,One load assigned to each modeled space,rev_B.ifc
+B,IT4,2ipnDRDePNMuShx00J6peV,KW,3000.0,enrichment,"Published program, 3 MW per hall",rev_B.ifc
+B,IT4,2ipnDRDePNMuShx00J6peV,PF,0.98,assumption,"Lagging, as in the related studies",rev_B.ifc
+B,IT4,2ipnDRDePNMuShx00J6peV,supply,T4,enrichment,Port connections added with the equipment,rev_B.ifc
+B,T1,0SgcZ3DWHHexoeYS0x9bUA,RatedKVA,4000.0,enrichment,Synthetic electrical design; varies by revision,rev_B.ifc
+B,T1,0SgcZ3DWHHexoeYS0x9bUA,SecondaryKV,0.48,enrichment,Synthetic electrical design,rev_B.ifc
+B,T1,0SgcZ3DWHHexoeYS0x9bUA,Rpct,0.6,assumption,"Typical transformer, not nameplate data",rev_B.ifc
+B,T1,0SgcZ3DWHHexoeYS0x9bUA,Xpct,5.7,assumption,Typical transformer in A and B; chosen for 7 % impedance in C,rev_B.ifc
+B,T1,0SgcZ3DWHHexoeYS0x9bUA,supply,MV,enrichment,Port connections added with the equipment,rev_B.ifc
+B,T2,2JeVAXDbbT7QBeuvmuZnJh,RatedKVA,4000.0,enrichment,Synthetic electrical design; varies by revision,rev_B.ifc
+B,T2,2JeVAXDbbT7QBeuvmuZnJh,SecondaryKV,0.48,enrichment,Synthetic electrical design,rev_B.ifc
+B,T2,2JeVAXDbbT7QBeuvmuZnJh,Rpct,0.6,assumption,"Typical transformer, not nameplate data",rev_B.ifc
+B,T2,2JeVAXDbbT7QBeuvmuZnJh,Xpct,5.7,assumption,Typical transformer in A and B; chosen for 7 % impedance in C,rev_B.ifc
+B,T2,2JeVAXDbbT7QBeuvmuZnJh,supply,MV,enrichment,Port connections added with the equipment,rev_B.ifc
+B,T3,3NMc5$x4HQfvzPzK3soPah,RatedKVA,4000.0,enrichment,Synthetic electrical design; varies by revision,rev_B.ifc
+B,T3,3NMc5$x4HQfvzPzK3soPah,SecondaryKV,0.48,enrichment,Synthetic electrical design,rev_B.ifc
+B,T3,3NMc5$x4HQfvzPzK3soPah,Rpct,0.6,assumption,"Typical transformer, not nameplate data",rev_B.ifc
+B,T3,3NMc5$x4HQfvzPzK3soPah,Xpct,5.7,assumption,Typical transformer in A and B; chosen for 7 % impedance in C,rev_B.ifc
+B,T3,3NMc5$x4HQfvzPzK3soPah,supply,MV,enrichment,Port connections added with the equipment,rev_B.ifc
+B,T4,2yN50yVv9PmwUJC3ERF96B,RatedKVA,4000.0,enrichment,Synthetic electrical design; varies by revision,rev_B.ifc
+B,T4,2yN50yVv9PmwUJC3ERF96B,SecondaryKV,0.48,enrichment,Synthetic electrical design,rev_B.ifc
+B,T4,2yN50yVv9PmwUJC3ERF96B,Rpct,0.6,assumption,"Typical transformer, not nameplate data",rev_B.ifc
+B,T4,2yN50yVv9PmwUJC3ERF96B,Xpct,5.7,assumption,Typical transformer in A and B; chosen for 7 % impedance in C,rev_B.ifc
+B,T4,2yN50yVv9PmwUJC3ERF96B,supply,MV,enrichment,Port connections added with the equipment,rev_B.ifc
+C,MV,0H5JjCd4XG4QomSwIJPHBR,LineKV,13.8,enrichment,Synthetic electrical design,rev_C.ifc
+C,MV,0H5JjCd4XG4QomSwIJPHBR,FaultMVA,350.0,assumption,"Utility strength, upper value in dc-protection",rev_C.ifc
+C,MV,0H5JjCd4XG4QomSwIJPHBR,SourceXR,10.0,assumption,As in dc-protection,rev_C.ifc
+C,IT1,1qSy9T1V5MovjkDJ9gifKh,RoomGuid,26st$wVVnA$u1TAo3OfLae,enrichment,One load assigned to each modeled space,rev_C.ifc
+C,IT1,1qSy9T1V5MovjkDJ9gifKh,KW,3000.0,enrichment,"Published program, 3 MW per hall",rev_C.ifc
+C,IT1,1qSy9T1V5MovjkDJ9gifKh,PF,0.98,assumption,"Lagging, as in the related studies",rev_C.ifc
+C,IT1,1qSy9T1V5MovjkDJ9gifKh,supply,T1,enrichment,Port connections added with the equipment,rev_C.ifc
+C,IT2,287MH2xoDTCf2Brn6blTK_,RoomGuid,2Un0okZ2D6gAb1q82p5c8Y,enrichment,One load assigned to each modeled space,rev_C.ifc
+C,IT2,287MH2xoDTCf2Brn6blTK_,KW,3000.0,enrichment,"Published program, 3 MW per hall",rev_C.ifc
+C,IT2,287MH2xoDTCf2Brn6blTK_,PF,0.98,assumption,"Lagging, as in the related studies",rev_C.ifc
+C,IT2,287MH2xoDTCf2Brn6blTK_,supply,T2,enrichment,Port connections added with the equipment,rev_C.ifc
+C,IT3,1IoMb7NkfKeeGTkOY6zTCv,RoomGuid,0dGqTaD1zBiePZb$EhwMbv,enrichment,One load assigned to each modeled space,rev_C.ifc
+C,IT3,1IoMb7NkfKeeGTkOY6zTCv,KW,3000.0,enrichment,"Published program, 3 MW per hall",rev_C.ifc
+C,IT3,1IoMb7NkfKeeGTkOY6zTCv,PF,0.98,assumption,"Lagging, as in the related studies",rev_C.ifc
+C,IT3,1IoMb7NkfKeeGTkOY6zTCv,supply,T3,enrichment,Port connections added with the equipment,rev_C.ifc
+C,IT4,2ipnDRDePNMuShx00J6peV,RoomGuid,2kcqpPQ157BAIR$LChkX__,enrichment,One load assigned to each modeled space,rev_C.ifc
+C,IT4,2ipnDRDePNMuShx00J6peV,KW,3000.0,enrichment,"Published program, 3 MW per hall",rev_C.ifc
+C,IT4,2ipnDRDePNMuShx00J6peV,PF,0.98,assumption,"Lagging, as in the related studies",rev_C.ifc
+C,IT4,2ipnDRDePNMuShx00J6peV,supply,T4,enrichment,Port connections added with the equipment,rev_C.ifc
+C,T1,0SgcZ3DWHHexoeYS0x9bUA,RatedKVA,4000.0,enrichment,Synthetic electrical design; varies by revision,rev_C.ifc
+C,T1,0SgcZ3DWHHexoeYS0x9bUA,SecondaryKV,0.48,enrichment,Synthetic electrical design,rev_C.ifc
+C,T1,0SgcZ3DWHHexoeYS0x9bUA,Rpct,0.6,assumption,"Typical transformer, not nameplate data",rev_C.ifc
+C,T1,0SgcZ3DWHHexoeYS0x9bUA,Xpct,6.9742,assumption,Typical transformer in A and B; chosen for 7 % impedance in C,rev_C.ifc
+C,T1,0SgcZ3DWHHexoeYS0x9bUA,supply,MV,enrichment,Port connections added with the equipment,rev_C.ifc
+C,T2,2JeVAXDbbT7QBeuvmuZnJh,RatedKVA,4000.0,enrichment,Synthetic electrical design; varies by revision,rev_C.ifc
+C,T2,2JeVAXDbbT7QBeuvmuZnJh,SecondaryKV,0.48,enrichment,Synthetic electrical design,rev_C.ifc
+C,T2,2JeVAXDbbT7QBeuvmuZnJh,Rpct,0.6,assumption,"Typical transformer, not nameplate data",rev_C.ifc
+C,T2,2JeVAXDbbT7QBeuvmuZnJh,Xpct,6.9742,assumption,Typical transformer in A and B; chosen for 7 % impedance in C,rev_C.ifc
+C,T2,2JeVAXDbbT7QBeuvmuZnJh,supply,MV,enrichment,Port connections added with the equipment,rev_C.ifc
+C,T3,3NMc5$x4HQfvzPzK3soPah,RatedKVA,4000.0,enrichment,Synthetic electrical design; varies by revision,rev_C.ifc
+C,T3,3NMc5$x4HQfvzPzK3soPah,SecondaryKV,0.48,enrichment,Synthetic electrical design,rev_C.ifc
+C,T3,3NMc5$x4HQfvzPzK3soPah,Rpct,0.6,assumption,"Typical transformer, not nameplate data",rev_C.ifc
+C,T3,3NMc5$x4HQfvzPzK3soPah,Xpct,6.9742,assumption,Typical transformer in A and B; chosen for 7 % impedance in C,rev_C.ifc
+C,T3,3NMc5$x4HQfvzPzK3soPah,supply,MV,enrichment,Port connections added with the equipment,rev_C.ifc
+C,T4,2yN50yVv9PmwUJC3ERF96B,RatedKVA,4000.0,enrichment,Synthetic electrical design; varies by revision,rev_C.ifc
+C,T4,2yN50yVv9PmwUJC3ERF96B,SecondaryKV,0.48,enrichment,Synthetic electrical design,rev_C.ifc
+C,T4,2yN50yVv9PmwUJC3ERF96B,Rpct,0.6,assumption,"Typical transformer, not nameplate data",rev_C.ifc
+C,T4,2yN50yVv9PmwUJC3ERF96B,Xpct,6.9742,assumption,Typical transformer in A and B; chosen for 7 % impedance in C,rev_C.ifc
+C,T4,2yN50yVv9PmwUJC3ERF96B,supply,MV,enrichment,Port connections added with the equipment,rev_C.ifc

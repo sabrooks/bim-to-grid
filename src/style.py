@@ -13,6 +13,7 @@ LIGHT = "#9a9994"
 GRID = "#e4e3df"
 SURFACE = "#ffffff"
 BLUE = "#257de0"
+ORANGE = "#f47230"
 CRITICAL = "#c62f30"
 FIGURES = REPO / "figures"
 

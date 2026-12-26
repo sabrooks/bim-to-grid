@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>One-page summary</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Mono:wght@400;700&display=block">
+<style>
+:root{--red:#d9141e;--blue:#0a4bd6;--rule:#14181f;--soft:#f1f2f4}
+*{box-sizing:border-box}
+body{margin:0;width:816px;height:1056px;padding:36px 48px 0;font:14px/1.45 "Noto Sans",sans-serif;color:#111;background:#fff}
+h1{font-size:27px;line-height:1.22;margin:0 0 10px;padding-bottom:12px;border-bottom:2px solid var(--rule);text-wrap:balance}
+h2{font-size:16px;margin:0 0 8px;line-height:1.3}
+p{margin:0}.note{font-size:11.5px;color:#4a4f57;margin-top:6px}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0 18px}
+.kpi div{border-top:3px solid var(--rule);padding-top:8px;font-size:12.5px;color:#333}
+.kpi b{display:block;font:700 23px/1.25 "Noto Sans Mono",monospace;color:#111;letter-spacing:-.5px}
+.kpi .bad{border-color:var(--red)}.kpi .bad b{color:var(--red)}
+.two{display:grid;grid-template-columns:336px 1fr;gap:28px;margin-bottom:18px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;border-top:2px solid var(--rule);border-bottom:2px solid var(--rule)}
+th{background:var(--soft);text-align:left;font-weight:600;color:#40454d;padding:5px 7px;border-bottom:1px solid var(--rule);vertical-align:bottom}
+td{padding:6px 7px;border-bottom:1px solid #cfd2d6}
+.n{font-family:"Noto Sans Mono",monospace;text-align:right;white-space:nowrap}th.n{font-family:inherit;white-space:normal}
+.bad{background:#ffc9cb;font-weight:700}.kpi .bad{background:none;font-weight:400}.ok td{background:#d3e1fd}
+ul{margin:0;padding-left:17px;font-size:13px}li{margin-bottom:4px}
+.lim{background:#ffe873;border:1px dashed #8a7400;padding:9px 13px;font-size:12.5px}
+svg .l{fill:none;stroke:#111;stroke-width:1.5}svg .h{fill:none;stroke:var(--blue);stroke-width:2.5}svg .b{stroke:#111;stroke-width:4}
+svg .r{fill:var(--soft);stroke:#111}svg text{font-family:"Noto Sans";font-size:11px}svg .m{font-weight:700}svg .k{fill:var(--red);font-weight:700}
+.src{font-size:11.5px;color:#4a4f57;margin-top:9px}
+</style></head><body>
+<h1>A transformer upgrade fixes an overload and pushes fault current past the assumed switchboard rating</h1>
+<p>Software read three revisions of a building model, found what changed, reran the electrical studies and compared
+the alternatives. The electrical design is synthetic, added to a public 12 MW data center model.</p>
+<div class="kpi">
+<div><b>{{t1_a}} → {{t1_b}} %</b>T1 loading: overload cleared</div>
+<div class="bad"><b>{{ka_a}} → {{ka_b}} kA</b>T1 480 V fault current: {{ka_over}} kA over an illustrative {{board}} kA board</div>
+<div><b>1 property</b>changed in the model: T1 from {{chg_old}} to {{chg_new}} kVA</div>
+</div>
+<div class="two">
+<div><h2>The one-line comes from the model</h2>
+{{svg:oneline}}
+<p class="note">Revision B, drawn from IFC port connections. Blue: the changed unit. Red: above {{board}} kA. T2–T4 had this
+problem before the change.</p></div>
+<div><h2>Two designs clear both screens</h2>
+<table><tr><th>Design</th><th class="n">Worst loading</th><th class="n">Worst fault</th><th class="n">Board, assumed</th></tr>
+{{rows:options}}</table>
+<p class="note">C uses 7 % impedance on all four transformers. It holds until the utility reaches {{c_src}} MVA at nominal impedance and leaves
+{{c_head}} kA for motor contribution, which is not modeled. B+ holds at any utility strength.</p></div>
+</div>
+<div class="two" style="grid-template-columns:1fr 1fr">
+<div><h2>What the building model did not contain</h2>
+<ul><li>Any electrical network. Its {{src_conn}} connections are ductwork and sprinklers.</li>
+<li>Switchboard short-circuit ratings</li>
+<li>Transformer ratings and impedance</li>
+<li>Utility strength and protection settings</li>
+<li>Data hall spaces. Its four spaces cover the whole floor.</li></ul></div>
+<div><h2>What to do next</h2>
+<ul><li>Confirm the rating of all four 480 V boards.</li>
+<li>Get nameplate impedance and utility fault levels.</li>
+<li>Choose between C and B+ with motor contribution and protection settings included.</li></ul></div>
+</div>
+<h2>Tested on models written by others</h2>
+<p style="font-size:13px;margin-bottom:14px">In two public Revit exports, the software rebuilt {{rv_panels}} panels from circuit data and matched Revit's own
+load totals within {{rv_diff}} VA. It found exported power {{rv_factor}} times too large and corrected it. Neither model held enough data to solve.</p>
+<div class="lim"><b>Limits.</b> No electrical value came from the original model: {{n_enriched}} were added as design data and
+{{n_assumed}} are engineering assumptions, each with a recorded source. Actual switchboard ratings are unverified. Cables, motors,
+UPSs, protection and arc flash are not modeled. The ETAP export has not been opened in ETAP.</div>
+<p class="src">Source: github.com/sabrooks/bim-to-grid, report.md. IfcOpenShell and OpenDSS.</p>
+</body></html>

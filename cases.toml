@@ -4,21 +4,53 @@
 source = "model/northbridge_data_hall.ifc"   # as published, never modified
 A = "model/rev_A.ifc"
 B = "model/rev_B.ifc"
+C = "model/rev_C.ifc"
+
+[independent]                   # Revit exports by other authors; see model/independent/SOURCE.md
+Duplex = "model/independent/Duplex_Electrical_20121207.ifc"
+Clinic = "model/independent/Clinic_Electrical.ifc"
 
 [limits]
 loading_pct = 100.0             # transformer output kVA, % of nameplate
 vmin_pu = 0.95                  # 480 V buses
 vmax_pu = 1.05
 
-[programme]                     # published project description, checked against the IFC
+[program]                     # published project description, checked against the IFC
 halls = 4
 hall_mw = 3.0
 gross_sf = 63000
 data_hall_sf = 39000
 area_tol_pct = 5.0
 
-[reference]
-board_ka = 65.0                 # 480 V switchboard rating specified in dc-protection, for context
+# Designs compared in the report. board_ka is an illustrative screen, not equipment data: the IFC
+# files contain no switchboard rating. 65 kA is the rating specified in dc-protection.
+[[designs]]
+name = "A"
+label = "Original"
+revision = "A"
+board_ka = 65.0
+
+[[designs]]
+name = "B"
+label = "Capacity upgrade"
+revision = "B"
+board_ka = 65.0
+
+[[designs]]
+name = "B+"
+label = "Capacity upgrade, 100 kA boards"
+revision = "B"
+board_ka = 100.0
+
+[[designs]]
+name = "C"
+label = "Higher impedance"
+revision = "C"
+board_ka = 65.0
+
+[sensitivity]
+min_source_mva = 100.0          # weakest utility, for minimum fault current; as in dc-protection
+impedance_tol_pct = 7.5         # assumed manufacturing tolerance on nameplate impedance
 
 [assumed]                       # needed by OpenDSS, absent from the IFC property set
 frequency_hz = 60
@@ -40,6 +72,24 @@ Xpct = 5.7
 KW = 3000.0
 PF = 0.98                       # lagging
 
-[fixture.t1_kva]                # the only difference between the revisions
-A = 3000.0
-B = 4000.0
+# Edits applied in order, each on top of the revision before it. "*" means every transformer.
+[fixture.edits]
+A = { T1 = { RatedKVA = 3000.0 } }
+B = { T1 = { RatedKVA = 4000.0 } }
+C = { "*" = { Xpct = 6.9742 } }     # |Z| = 7.00 % with R unchanged at 0.6 %
+
+# Where every electrical parameter comes from. The build fails if one is missing.
+#   enrichment = added to the IFC as the electrical design
+#   assumption = an engineering assumption, wherever it is stored
+[provenance]
+LineKV = ["enrichment", "Synthetic electrical design"]
+RatedKVA = ["enrichment", "Synthetic electrical design; varies by revision"]
+SecondaryKV = ["enrichment", "Synthetic electrical design"]
+KW = ["enrichment", "Published program, 3 MW per hall"]
+RoomGuid = ["enrichment", "One load assigned to each modeled space"]
+supply = ["enrichment", "Port connections added with the equipment"]
+FaultMVA = ["assumption", "Utility strength, upper value in dc-protection"]
+SourceXR = ["assumption", "As in dc-protection"]
+Rpct = ["assumption", "Typical transformer, not nameplate data"]
+Xpct = ["assumption", "Typical transformer in A and B; chosen for 7 % impedance in C"]
+PF = ["assumption", "Lagging, as in the related studies"]

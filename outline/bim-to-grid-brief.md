@@ -62,8 +62,14 @@ above for each revision.
 | 2 | Before-and-after loading comparison | Done |
 | 3 | Equipment changes identified by IFC GlobalId | Done |
 | 4 | Model completeness and discrepancy report | Done |
-| 5 | Validation against an independently authored Revit IFC export | Open; needs an export |
-| 6 | ETAP-compatible data exchange | Open |
+| 5 | Test on independently authored Revit exports | Done for equipment, panels and load; no independent model held enough data for a power flow |
+| 6 | ETAP-compatible data exchange | Export written and checked in PowSyBl; not opened in ETAP |
 
-The study supports one defined property set and logical connections, not arbitrary Revit exports or
-native RVT files.
+## 6. Change of focus after review
+
+The review found that upsizing T1 clears its overload but raises its fault current past an assumed 65 kA
+switchboard rating. That became the central finding, with three additions:
+
+- **Revision C:** all four transformers at 7 % impedance, compared with 100 kA switchboards.
+- **Parameter sources:** original BIM, electrical enrichment or engineering assumption, for every value.
+- **One-page summary** organized around the consequence of the change.
