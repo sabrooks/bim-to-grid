@@ -1,6 +1,6 @@
 # Automated electrical design review from BIM
 
-<img src="figures/one-page-summary.png" alt="One-page summary: a transformer upgrade clears a 102 % overload but raises 480 V fault current from 54.8 to 70.0 kA, past an assumed 65 kA switchboard rating. Higher-impedance transformers or 100 kA switchboards resolve both" width="816">
+<img src="figures/bim%20to%20analysis%20one%20pager.png" alt="One-page summary: a BIM edit upsizes transformer T1, clearing a 102 % overload but raising 480 V fault current from 54.8 to 70.0 kA, above an assumed 65 kA board rating. 100 kA switchboards or 7 % impedance transformers pass both checks" width="816">
 
 A transformer replacement resolves an overload but increases available fault current beyond the assumed
 switchboard rating.
@@ -78,7 +78,7 @@ results no longer match the report's narrative. `src/make_revisions.py` restores
 | `src/compare.py`, `src/options.py` | Changes between revisions, and the design comparison |
 | `src/provenance.py` | Records the source of every parameter |
 | `src/run_study.py` | Runs the study and writes `results/` |
-| `src/fig_oneline.py`, `src/fig_results.py`, `src/onepager.py` | Figures and one-page summary |
+| `src/fig_oneline.py`, `src/fig_results.py`, `src/onepager.py` | Figures, and a generated summary (`figures/one-page-summary.png`). The one above is made by hand |
 | `src/build_report.py` | Fills `report.template.md` to write `report.md` |
 | `report.template.md`, `onepager.template.html` | Narrative; edit these, not the outputs |
 
