@@ -1,6 +1,6 @@
 # Automated electrical design review from BIM
 
-<img src="figures/bim%20to%20analysis%20one%20pager.png" alt="One-page summary: a BIM edit upsizes transformer T1, clearing a 102 % overload but raising 480 V fault current from 54.8 to 70.0 kA, above an assumed 65 kA board rating. 100 kA switchboards or 7 % impedance transformers pass both checks" width="816">
+<img src="figures/bim%20to%20analysis%20one%20pager.png" alt="One-page summary: a BIM edit upsizes transformer T1, clearing a 102 % overload but raising 480 V fault current from 54.8 to 70.0 kA, above an assumed 65 kA board rating. 100 kA switchboards or 7 % impedance transformers pass every check" width="816">
 
 A transformer replacement resolves an overload but increases available fault current beyond the assumed
 switchboard rating.
